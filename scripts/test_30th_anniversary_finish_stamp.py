@@ -49,6 +49,7 @@ def extract_fn(name):
 def run_production_regression():
     names = [
         'is30thCelebrationSet',
+        'is30thEevee116CosmosEligible',
         'stampEvidenceVerified',
         'stampExistsForCard',
         'syncStampAvailability',
@@ -99,6 +100,7 @@ const main={id:'30th-001',tcgdexId:'30th-001',name:'Exeggcute',localId:'001',set
 const classic={id:'30th-c-001',tcgdexId:'30th-c-001',name:'Classic test',localId:'001',set:{id:'30th-c',name:'30th Classic Collection'},variant:'Normal',stamp:'None'};
 const control={id:'me01-001',tcgdexId:'me01-001',name:'Control',localId:'001',set:{id:'me01',name:'Mega Evolution'},variant:'Normal',stamp:'None'};
 
+const cosmos={...main,id:'30th-116',tcgdexId:'30th-116',name:'Eevee',localId:'116',variant:'Cosmos Holo'};
 const r={};
 r.identities=[is30thCelebrationSet(main),is30thCelebrationSet(classic),is30thCelebrationSet(control)];
 r.stamps=[
@@ -113,6 +115,8 @@ syncStampAvailability(classic,true,false);
 r.auto=[scanStamp.value,scanPlay.value,editStamp.value,editPlay.value];
 r.finishes=[...documentedVariantsForCard(main,'30° Anniversario')];
 r.classicFinishes=[...documentedVariantsForCard(classic,'30° Anniversario')];
+r.cosmosFinishes=[...documentedVariantsForCard(cosmos,'30° Anniversario')];
+r.cosmosMigrated=migrateFinishStamp({...cosmos}).variant;
 const a=migrateFinishStamp(JSON.parse(JSON.stringify(main)));
 const b=migrateFinishStamp(JSON.parse(JSON.stringify(classic)));
 const c=migrateFinishStamp(JSON.parse(JSON.stringify(control)));
@@ -126,6 +130,8 @@ console.log(JSON.stringify(r));
     assert out['finishes'] == ['Holo', 'Speciale / Altro', 'Non so'], out
     assert out['classicFinishes'] == ['Holo', 'Speciale / Altro', 'Non so'], out
     assert out['migrated'] == ['Holo', '30° Anniversario', 'Holo', '30° Anniversario', 'Normal', 'None'], out
+    assert out['cosmosFinishes'] == ['Holo', 'Cosmos Holo', 'Speciale / Altro', 'Non so'], out
+    assert out['cosmosMigrated'] == 'Cosmos Holo', out
     return out
 
 
